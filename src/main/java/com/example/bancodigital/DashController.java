@@ -60,10 +60,13 @@ public class DashController {
         FileReader reader = new FileReader("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json");
             try {
                 JSONObject jsonUsersRead = (JSONObject) parser.parse(reader);
+
+
+                // IGOR REVEJA COMO O JSON TA MOSTRANDO OS DADOS E COMO ELE TA LENDO POUQE A ESTRUTURA PODE ESTÁ SENDO LIDA TOTALMENTE ERRADA
+                
                 if (jsonUsersRead.containsKey(inputName.getText())) {
 
                     JSONObject tempUser =  (JSONObject) jsonUsersRead.get(inputName.getText());
-
                     if (tempUser.get("password").equals(inputPassword.getText())) {
                         // CRIA UMA SESSÃO PRO USUÁRIO NO LOGIN
                         try(FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json")) {
@@ -138,13 +141,15 @@ public class DashController {
 
 
      public void dashCreateUser()  {
-            if ( inputName.getText().length() >= 20 && inputPassword.getText().length() >= 8) {
+            if ( inputName.getText().length() >= 10 && inputPassword.getText().length() >= 8) {
                 JSONObject jsonUser = new JSONObject();
                 jsonUser.put("name" , inputName.getText());
                 jsonUser.put("password" , inputPassword.getText());
                 jsonUser.put("saldo" , 0);
-                jsonUsers.put(jsonUser.get(inputName),jsonUser);
 
+                jsonUsers.put(jsonUser.get("name"),jsonUser);
+
+                System.out.println("Usuários : "+ jsonUsers);
                 try(FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json" )) {
                     writer.write(jsonUsers.toJSONString());
                     System.out.println("Usuário criado!");
