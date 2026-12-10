@@ -72,7 +72,6 @@ public class DashController {
 
 
                         // TROCAR PARA A PROXIMA TELA
-                        System.out.println("Deveria seguir esse caminho e o usuário ser encaminhado a próxima tela.");
                         FXMLLoader carregar = new FXMLLoader(getClass().getResource("hub.fxml"));
                         Parent newScreen = carregar.load();
                         Node scene1 = (Node) event.getSource();

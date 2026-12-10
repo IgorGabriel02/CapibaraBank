@@ -9,6 +9,6 @@ public class HubController {
     protected Label hubText;
 
     public void initialize() {
-            hubText.setText("vaitomanocu");
+            hubText.setText("");
     }
 }
