@@ -41,7 +41,7 @@ public class DashController {
 
 
 
-    @FXML
+
      public  void initialize() {
           Image image = new Image(getClass().getResourceAsStream("/imagens/capibaraBank.png"));
           logo.setFitHeight(100.0);
@@ -62,25 +62,23 @@ public class DashController {
                 JSONObject jsonUsersRead = (JSONObject) parser.parse(reader);
 
 
-                // IGOR REVEJA COMO O JSON TA MOSTRANDO OS DADOS E COMO ELE TA LENDO POUQE A ESTRUTURA PODE ESTÁ SENDO LIDA TOTALMENTE ERRADA
+
                 
                 if (jsonUsersRead.containsKey(inputName.getText())) {
 
                     JSONObject tempUser =  (JSONObject) jsonUsersRead.get(inputName.getText());
                     if (tempUser.get("password").equals(inputPassword.getText())) {
-                        // CRIA UMA SESSÃO PRO USUÁRIO NO LOGIN
-                        try(FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json")) {
-                            writer.write(tempUser.toJSONString());
-                        }
-                        catch (IOException e) {
-                            e.printStackTrace();
-                        }
+
+
+
                         // TROCAR PARA A PROXIMA TELA
+                        System.out.println("Deveria seguir esse caminho e o usuário ser encaminhado a próxima tela.");
                         FXMLLoader carregar = new FXMLLoader(getClass().getResource("hub.fxml"));
                         Parent newScreen = carregar.load();
                         Node scene1 = (Node) event.getSource();
                         Scene scene2 = scene1.getScene();
                         scene2.setRoot(newScreen);
+
 
 
 
@@ -113,7 +111,13 @@ public class DashController {
             reButton.setOnAction(event -> {
                 dash_button.setText("Cadastrar");
                 dash_button.setOnAction(event1 -> {
-                    dashCreateUser();
+                    try {
+                        dashCreateUser();
+                    }
+                    catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
 
                 });
                 reButton.setText("Já possui uma conta? Entre");
@@ -140,24 +144,34 @@ public class DashController {
 
 
 
-     public void dashCreateUser()  {
+     public void dashCreateUser() throws IOException {
             if ( inputName.getText().length() >= 10 && inputPassword.getText().length() >= 8) {
-                JSONObject jsonUser = new JSONObject();
-                jsonUser.put("name" , inputName.getText());
-                jsonUser.put("password" , inputPassword.getText());
-                jsonUser.put("saldo" , 0);
+                JSONParser parser = new JSONParser();
+                FileReader reader = new FileReader("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json");
+                    try {
 
-                jsonUsers.put(jsonUser.get("name"),jsonUser);
+                        jsonUsers = (JSONObject) parser.parse(reader);
+                        JSONObject jsonUser = new JSONObject();
+                        jsonUser.put("name", inputName.getText());
+                        jsonUser.put("password", inputPassword.getText());
+                        jsonUser.put("saldo", 0);
 
-                System.out.println("Usuários : "+ jsonUsers);
-                try(FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json" )) {
-                    writer.write(jsonUsers.toJSONString());
-                    System.out.println("Usuário criado!");
-                }
-                catch (IOException e) {
-                    e.printStackTrace();
-                }
+                        jsonUsers.put(jsonUser.get("name"), jsonUser);
 
+                            try (FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json")) {
+
+                                writer.write(jsonUsers.toJSONString());
+                            }
+
+                            catch (IOException e) {
+                                e.printStackTrace();
+                            }
+                    }
+
+
+                    catch (ParseException e) {
+                        e.printStackTrace();
+                    }
             }
 
             else {
