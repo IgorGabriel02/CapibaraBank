@@ -69,7 +69,15 @@ public class DashController {
                     JSONObject tempUser =  (JSONObject) jsonUsersRead.get(inputName.getText());
                     if (tempUser.get("password").equals(inputPassword.getText())) {
 
+                        // GUARDA SESSÃO DO USUÁRIO
+                        try ( FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\session.json")) {
+                            writer.write(tempUser.toJSONString());
+                            System.out.println("Sessão cadastrada");
+                        }
 
+                        catch (IOException e) {
+                            e.printStackTrace();
+                        }
 
                         // TROCAR PARA A PROXIMA TELA
                         FXMLLoader carregar = new FXMLLoader(getClass().getResource("hub.fxml"));
@@ -151,11 +159,11 @@ public class DashController {
 
                         jsonUsers = (JSONObject) parser.parse(reader);
                         JSONObject jsonUser = new JSONObject();
-                        jsonUser.put("name", inputName.getText());
+
                         jsonUser.put("password", inputPassword.getText());
                         jsonUser.put("saldo", 0);
 
-                        jsonUsers.put(jsonUser.get("name"), jsonUser);
+                        jsonUsers.put(inputName.getText(), jsonUser);
 
                             try (FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\database.json")) {
 
