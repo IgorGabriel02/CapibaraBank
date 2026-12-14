@@ -64,12 +64,15 @@ public class DashController {
 
                 
                 if (jsonUsersRead.containsKey(inputName.getText())) {
-
+                // SIMPLIFICAR SISTEMA DE LOGIN E EVITAR ESSE GARGALO !!!!!!!
                     JSONObject tempUser =  (JSONObject) jsonUsersRead.get(inputName.getText());
+                    tempUser.put("name" , inputName.getText());
+
                     if (tempUser.get("password").equals(inputPassword.getText())) {
 
                         // GUARDA SESSÃO DO USUÁRIO
                         try ( FileWriter writer = new FileWriter("C:\\Users\\igore\\IdeaProjects\\Banco DIgital\\src\\main\\java\\com\\example\\bancodigital\\capiBas\\session.json")) {
+                            tempUser.remove("password");
                             writer.write(tempUser.toJSONString());
                             System.out.println("Sessão cadastrada");
                         }
