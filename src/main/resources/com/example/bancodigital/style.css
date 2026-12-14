@@ -37,3 +37,14 @@
 #dashButton:hover {
     -fx-font-size: 9px;
 }
+
+
+#onHub {
+    -fx-background-color: red;
+}
+
+#hubText {
+    -fx-font-weight: 100;
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins Black';
+}

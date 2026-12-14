@@ -44,7 +44,6 @@ public class DashController {
 
      public  void initialize() {
           Image image = new Image(getClass().getResourceAsStream("/imagens/capibaraBank.png"));
-          logo.setFitHeight(100.0);
           logo.setFitHeight(100);
           logo.setPreserveRatio(true);
             logo.setImage(image);
